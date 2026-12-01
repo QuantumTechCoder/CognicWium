@@ -36,5 +36,5 @@ jobs:
           python-version: "3.13"
       - run: uv sync --all-extras
       - run: uv run ruff check .
-      - run: uv run mypy app
+      - run: uv run mypy cognicwium
       - run: uv run pytest

@@ -7,12 +7,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.health import HealthStatusResponse, health_check
-from app.api.v1.router import api_v1_router
-from app.core.config import get_settings
-from app.core.exceptions import register_exception_handlers
-from app.core.logging import configure_logging, request_id_ctx
-from app.db.session import dispose_engine
+from cognicwium.api.v1.health import HealthStatusResponse, health_check
+from cognicwium.api.v1.router import api_v1_router
+from cognicwium.core.config import get_settings
+from cognicwium.core.exceptions import register_exception_handlers
+from cognicwium.core.logging import configure_logging, request_id_ctx
+from cognicwium.db.session import dispose_engine
 
 logger = logging.getLogger("cognicwium.http")
 

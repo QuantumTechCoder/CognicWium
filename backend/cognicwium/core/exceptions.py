@@ -6,7 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.logging import request_id_ctx
+from cognicwium.core.logging import request_id_ctx
 
 logger = logging.getLogger("cognicwium.errors")
 

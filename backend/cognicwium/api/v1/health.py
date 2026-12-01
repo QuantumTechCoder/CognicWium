@@ -4,8 +4,8 @@ from typing import Literal
 from fastapi import APIRouter, Response, status
 from pydantic import BaseModel
 
-from app.core.config import get_settings
-from app.db.session import check_database_health
+from cognicwium.core.config import get_settings
+from cognicwium.db.session import check_database_health
 
 router = APIRouter(prefix="/health", tags=["Health"])
 

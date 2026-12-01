@@ -17,7 +17,7 @@ Copy `.env.example` to `.env` in `backend/` (or root) and `frontend/.env.local` 
 cd backend
 uv venv
 uv sync --all-extras
-uv run uvicorn app.main:app --reload --port 8000
+uv run uvicorn cognicwium.main:app --reload --port 8000
 ```
 
 Run backend checks:
@@ -25,7 +25,7 @@ Run backend checks:
 ```bash
 uv run pytest
 uv run ruff check .
-uv run mypy app
+uv run mypy cognicwium
 ```
 
 Run Alembic migrations:

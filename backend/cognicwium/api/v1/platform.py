@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.core.config import get_settings
+from cognicwium.core.config import get_settings
 
 router = APIRouter(tags=["Platform"])
 

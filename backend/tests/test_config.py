@@ -1,4 +1,4 @@
-from app.core.config import Settings
+from cognicwium.core.config import Settings
 
 
 def test_prisma_postgres_url_normalization() -> None:
