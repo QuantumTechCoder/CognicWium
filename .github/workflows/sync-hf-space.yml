@@ -1,0 +1,53 @@
+name: Sync Backend to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/sync-hf-space.yml"
+  workflow_dispatch:
+
+jobs:
+  sync-hf-space:
+    name: Upload backend to Hugging Face Space
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install huggingface_hub
+        run: pip install --no-cache-dir "huggingface_hub>=1.0.0"
+
+      - name: Upload backend folder to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_API }}
+        run: |
+          python -c '
+          import os
+          from huggingface_hub import HfApi
+
+          token = os.environ["HF_TOKEN"]
+          api = HfApi(token=token)
+          result = api.upload_folder(
+              folder_path="backend",
+              repo_id="QuantumTechCoder/CognicWium",
+              repo_type="space",
+              ignore_patterns=[
+                  ".venv/**",
+                  "__pycache__/**",
+                  "**/__pycache__/**",
+                  ".pytest_cache/**",
+                  ".ruff_cache/**",
+                  ".mypy_cache/**",
+                  "*.db",
+                  ".env",
+                  "uv.lock",
+              ],
+              commit_message=f"chore(space): sync backend from GitHub ({os.environ.get(\"GITHUB_SHA\", \"manual\")[:7]})",
+          )
+          print("Uploaded to HF Space:", result)
+          '
