@@ -1,0 +1,1 @@
+"""CognicWium FastAPI backend package."""
