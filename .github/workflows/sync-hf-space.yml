@@ -26,11 +26,12 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_API }}
         run: |
-          python -c '
+          python - <<'EOF'
           import os
           from huggingface_hub import HfApi
 
           token = os.environ["HF_TOKEN"]
+          sha = os.environ.get("GITHUB_SHA", "manual")[:7]
           api = HfApi(token=token)
           result = api.upload_folder(
               folder_path="backend",
@@ -47,7 +48,7 @@ jobs:
                   ".env",
                   "uv.lock",
               ],
-              commit_message=f"chore(space): sync backend from GitHub ({os.environ.get(\"GITHUB_SHA\", \"manual\")[:7]})",
+              commit_message=f"chore(space): sync backend from GitHub ({sha})",
           )
           print("Uploaded to HF Space:", result)
-          '
+          EOF
