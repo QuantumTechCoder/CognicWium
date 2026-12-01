@@ -47,5 +47,12 @@ with gr.Blocks(title="CognicWium API") as demo:
 app = gr.mount_gradio_app(fastapi_app, demo, path="/")
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
+    gradio_port = os.getenv("GRADIO_SERVER_PORT")
+    env_port = os.getenv("PORT")
+    port = int(gradio_port or env_port or "7860")
+    print(
+        f"Launching CognicWium on 0.0.0.0:{port} "
+        f"(GRADIO_SERVER_PORT={gradio_port!r}, PORT={env_port!r})",
+        flush=True,
+    )
     uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
