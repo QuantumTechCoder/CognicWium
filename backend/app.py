@@ -36,7 +36,10 @@ with gr.Blocks(title="CognicWium API") as demo:
         - OpenAPI Docs: `/docs`
         """
     )
-    status_output = gr.Textbox(label="ZeroGPU Space Status", value=zerogpu_health_probe)
+    status_output = gr.Textbox(
+        label="ZeroGPU Space Status",
+        value="CognicWium FastAPI backend is online. Click below to run ZeroGPU probe.",
+    )
     probe_button = gr.Button("Verify Space Status")
     probe_button.click(fn=zerogpu_health_probe, outputs=status_output)
 
@@ -45,4 +48,4 @@ app = gr.mount_gradio_app(fastapi_app, demo, path="/")
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
